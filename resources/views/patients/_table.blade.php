@@ -1,0 +1,5 @@
+<div class="table-wrap"><table class="data-table"><thead><tr><th>المريض</th><th>رقم الهاتف</th><th>القسم الطبي</th><th>تاريخ الميلاد</th><th>الجنس</th><th>الإجراءات</th></tr></thead><tbody>
+@forelse($patients as $patient)
+<tr><td><div class="table-person"><span class="patient-avatar">{{ mb_substr($patient->full_name, 0, 1) }}</span><b>{{ $patient->full_name }}</b></div></td><td dir="ltr" class="phone-cell">{{ $patient->phone }}</td><td><span class="department-tag">{{ $patient->department->name }}</span></td><td>{{ $patient->birth_date->format('Y/m/d') }}</td><td>{{ $patient->gender === 'male' ? 'ذكر' : 'أنثى' }}</td><td><div class="table-actions"><a class="icon-action" title="تعديل" href="{{ route('patients.edit', $patient) }}">✎</a><form method="POST" action="{{ route('patients.destroy', $patient) }}" onsubmit="return confirm('هل تريد حذف سجل هذا المريض؟')">@csrf @method('DELETE')<button class="icon-action danger-icon" title="حذف">⌫</button></form></div></td></tr>
+@empty <tr><td colspan="6"><div class="empty-state">لا توجد سجلات مطابقة.</div></td></tr> @endforelse
+</tbody></table></div>
