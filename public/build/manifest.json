@@ -1,0 +1,18 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-DtRDqTJi.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/clinic.css": {
+    "file": "assets/clinic-ODrTaMKu.css",
+    "src": "resources/css/clinic.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-Bwn9szyo.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
